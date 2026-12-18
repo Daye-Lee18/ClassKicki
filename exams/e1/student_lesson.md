@@ -14,7 +14,7 @@ Read the examples first. Then solve the class problems in [`practice.py`](practi
 | **Truthy** and **falsy** | A condition treats `7` and `[1]` as true. It treats `0`, `[]`, and `None` as false. `bool()` returns the Boolean `True` or `False`. |
 | **Text record** (one line with several fields) | `.split()` separates fields. `.strip()` removes outer spaces. A **dictionary** stores one value per key, such as a count per shipping mode. |
 
-## Read and trace
+## Worked Examples
 
 ### 1. Trace a branch
 

@@ -4,7 +4,7 @@
 
 | File | What to do |
 |---|---|
-| `student_lesson.md` | Read the examples and try the Quick Checks. |
+| [`student_lesson.md`](exams/e1/student_lesson.md#worked-examples) | Read the Worked Examples and try the Quick Checks. |
 | `practice.py` | Write Python code for the class problems. |
 | `homework.py` | Write Python code for the homework problems. |
 | `check_practice.py`, when provided | Run the examples to check your code. |
