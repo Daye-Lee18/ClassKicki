@@ -1,25 +1,28 @@
-"""Check the required E1 examples, or the optional challenge on its own."""
+"""Check the published E1 examples for practice, homework, or Patterned."""
 
 import argparse
 import doctest
-
-import practice
+import importlib
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--challenge", action="store_true", help="Check Patterned only.")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--challenge", action="store_true", help="Check Patterned only.")
+    mode.add_argument("--homework", action="store_true", help="Check homework examples.")
     args = parser.parse_args()
 
+    module = importlib.import_module("homework" if args.homework else "practice")
     finder = doctest.DocTestFinder()
     runner = doctest.DocTestRunner()
-    for test in finder.find(practice):
-        is_challenge = test.name == "practice.patterned"
-        if is_challenge == args.challenge:
+    for test in finder.find(module):
+        if args.homework or (test.name == "practice.patterned") == args.challenge:
             runner.run(test)
     result = runner.summarize()
-    if not result.failed:
-        print(f"All {result.attempted} selected examples passed.")
+    if not result.attempted:
+        print("No examples found. Check that the examples are still in your file.")
+        return 1
+    print(f"Examples passed: {result.attempted - result.failed}/{result.attempted}")
     return int(result.failed > 0)
 
 
