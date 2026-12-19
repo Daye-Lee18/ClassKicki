@@ -14,3 +14,14 @@ lesson=e1
 python3 "exams/${lesson}/check_practice.py"             # practice.py
 python3 "exams/${lesson}/check_practice.py" --homework  # homework.py
 ```
+
+## Add a test case
+
+In `practice.py` or `homework.py`, add a call and its expected result inside the function's docstring (the text between triple quotes). Place both lines before the closing quotes, at the same indentation as the existing examples.
+
+```pycon
+>>> at_least_two(0, 5, 8)
+True
+```
+
+Save the file and run the same check again. The new example counts toward that question's total.
