@@ -2,6 +2,15 @@
 
 Read the examples first. Then solve the class problems in [`practice.py`](practice.py). The examples inside each function show its expected input and output.
 
+<details>
+<summary>Extra Reading</summary>
+
+- [Basic-Computing Chapter 4 · Conditionals](https://haesunbyun.github.io/Basic-Computing-Ver.2/BB_chapter4.html)
+- [Basic-Computing Chapter 5 · Loops](https://haesunbyun.github.io/Basic-Computing-Ver.2/BB_chapter5.html)
+- [mybook Chapter 8 · Functions](https://daye-lee18.github.io/mybook/_pages/basics/8_functions.html)
+
+</details>
+
 ## Quick reference
 
 | Concept | What to remember |
@@ -86,6 +95,33 @@ My answer and notes:
 
 ## Class practice
 
+<details>
+<summary>Optional Warm-up</summary>
+
+If you get stuck after the Worked Examples, try one or two tasks here. Then return to Class Practice.
+
+**Fill one line.** Replace `...` so the loop moves to the next value. `count_steps(next_even)` should return `3`.
+
+```python
+def next_even(n):
+    return n + 2 if n < 6 else 0
+
+
+def count_steps(step):
+    value = step(0)
+    count = 0
+    while value != 0:
+        count += 1
+        value = ...
+    return count
+```
+
+**Write a function.** Write `count_large_steps(step, limit)`. Start with `step(0)` and stop at zero. Count the values strictly above `limit`. With `next_even`, try limits `2` and `6`. Expect `2` and `0`.
+
+**Challenge.** Write `signed_totals(lines)`. Each string has an area and a signed integer, separated by `|`. Trim spaces and skip records without exactly two fields. Assume two-field records have a nonempty area and a valid integer. Return the total per area, including totals of zero. For `[" A | 3", "broken", "A|-3", "B|-2"]`, expect `{"A": 0, "B": -2}`.
+
+</details>
+
 Open [`practice.py`](practice.py) and replace each required `pass` with your code. Work through Questions 1–5 in order.
 
 | # | Task | What to implement |
@@ -98,6 +134,13 @@ Open [`practice.py`](practice.py) and replace each required `pass` with your cod
 | 6 | Patterned · optional | `patterned(n)` checks whether every odd digit has a larger even digit somewhere to its left. Scan the digits once. |
 
 Questions 1–4 and 6 adapt CS 61A questions. See the source comments in `practice.py`. Shipping Logs is an original exercise in the DATASCI 200 format.
+
+## Past Exam Practice
+
+Choose one optional problem after Class Practice. Write your code in [`past_exam.py`](past_exam.py).
+
+1. **Classify a number.** Read the definitions in the original question. Write `classify(n)` for an integer greater than 1. Try a number from each of the three categories. [CS 61A Fall 2022 Midterm 1 Q3(a), p. 5](https://cs61a.org/resources/fa22/mt1/61a-fa22-mt1.pdf#page=5)
+2. **Keep the even digits.** Write `even_digits(text)` using a string of digits as input. Keep even digits in their original order, including any leading zeros in the result. Return an empty string when no digit qualifies. The original uses integers and a supplied digit test. [Adapted from CS 61A Fall 2023 Midterm 1 Q4(a), p. 8](https://cs61a.org/resources/fa23/mt1/61a-fa23-mt1.pdf#page=8)
 
 ## Homework
 
@@ -124,11 +167,4 @@ The first command checks Questions 1–5. Use `--homework` for homework and `--c
 
 If an example fails, compare the expected result with what your code printed or returned.
 
-<details>
-<summary>Extra Reading</summary>
-
-- [Basic-Computing Chapter 4 · Conditionals](https://haesunbyun.github.io/Basic-Computing-Ver.2/BB_chapter4.html)
-- [Basic-Computing Chapter 5 · Loops](https://haesunbyun.github.io/Basic-Computing-Ver.2/BB_chapter5.html)
-- [mybook Chapter 8 · Functions](https://daye-lee18.github.io/mybook/_pages/basics/8_functions.html)
-
-</details>
+For Past Exam Practice, run `python3 -m doctest -v exams/e1/past_exam.py`. This runs the examples for both optional problems.

@@ -8,11 +8,13 @@
 | `practice.py` | Write Python code for the class problems. |
 | `homework.py` | Write Python code for the homework problems. |
 | `check_practice.py`, when provided | Run the examples to check your code. |
+| [`past_exam.py`](exams/e1/past_exam.py), when provided | Try the optional [Past Exam Practice](exams/e1/student_lesson.md#past-exam-practice). |
 
 ```bash
 lesson=e1
 python3 "exams/${lesson}/check_practice.py"             # practice.py
 python3 "exams/${lesson}/check_practice.py" --homework  # homework.py
+python3 -m doctest -v "exams/${lesson}/past_exam.py"   # optional past exam practice
 ```
 
 ## Add a test case
