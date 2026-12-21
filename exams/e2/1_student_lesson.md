@@ -1,0 +1,175 @@
+# E2 · Lists, dictionaries, and grids
+
+## Which file do I open?
+
+| Step | File | What to do |
+|---|---|---|
+| 1 | `1_student_lesson.md` | Read the lesson and its examples. |
+| 2 | [`2_practice.py`](2_practice.py) | Write your answers to the class problems. |
+| 3 | [`3_past_exam_practice.md`](3_past_exam_practice.md) and [`3_past_exam_practice.py`](3_past_exam_practice.py) | Read the optional past-exam questions in the Markdown file. Write your code in the Python file. |
+| 4 | [`4_homework.py`](4_homework.py) | Write your homework answers. |
+
+## Before class
+
+Allow 15 minutes. Read the Quick Reference and trace the two short examples. Write one prediction and circle any English word you cannot explain yet.
+
+| Task word | Meaning |
+|---|---|
+| **Return** | Send a result back to the caller, as in `return [2, 4]`. |
+| **Consecutive** | In order with no gaps, as in `4, 5, 6`. |
+| **Preserve** | Keep the original value or order. |
+| **Inclusive** | Include both endpoints, such as rows 1 through 3. |
+| **Strictly greater** | Use `>`. Equality does not count. |
+
+## Quick reference
+
+| Concept | What to remember |
+|---|---|
+| **Index** (a position) | List indices start at zero. A slice (part of a list) excludes its stop index. |
+| **Shallow copy** (a copy of the outer list) | `s[:]` gives you a new outer list. Any inner lists are still shared. |
+| **Dictionary** (a lookup table of keys and values) | `.get()` is a dictionary method (a function called on a dictionary). `stock.get(key, 0)` returns the value for the key, or `0` if the key is missing. |
+| **Running total** (the sum so far) | Keep the previous total instead of adding earlier items again. |
+| **Grid** (a list of rows) | `grid[row][column]` selects the row first. |
+
+## Read and trace
+
+### 1. Track a copy and a shared list
+
+```python
+stock = [[2], [4]]
+same_stock = stock
+copy_of_stock = stock[:]
+same_stock[0].append(1)
+same_stock.append([6])
+print(copy_of_stock)
+```
+
+**Quick Check.** Which changes can you see through the copy? Draw the outer and inner lists.
+
+```text
+My prediction:
+
+My answer and notes:
+
+```
+
+### 2. Look up a value by key
+
+```python
+stock = {"tea": 4, "rice": 0}
+print(stock.get("rice", 9))
+print(stock.get("coffee", 9))
+```
+
+**Quick Check.** Which lookup uses the default, and why?
+
+```text
+My prediction:
+
+My answer and notes:
+
+```
+
+## Class practice
+
+<details>
+<summary>Optional Warm-up</summary>
+
+**Count the work, then find a pair**
+
+If you need more practice, pick one or two tasks before you start the class problems.
+
+Write down how many times the inner action runs when the input has four items.
+
+**1. Fill in one line**
+
+A **prefix sum** (the sum from the start through one position) can reuse the previous total. Fill in the missing update.
+
+```python
+def prefix_totals(values):
+    result = []
+    total = 0
+    for value in values:
+        ...
+        result.append(total)
+    return result
+```
+
+`prefix_totals([2, -1, 4])` returns `[2, 1, 5]`.
+
+<details>
+<summary>📖 Functions and options</summary>
+
+- `append(value)` adds the current total to the end of the output list.
+
+</details>
+
+**2. Write the function**
+
+Write `has_pair(values, target)`. Return whether two distinct positions add to the target. Use a set (a collection that stores distinct values) to remember numbers you have seen. Test `[5]`, `[5, 5]`, and `[8, 2]` with target 10. Expect `False`, `True`, and `True`.
+
+**Compare the work.** With four values and no match, testing all pairs takes six comparisons. The set method makes four membership checks. Explain which approach grows faster as the input grows.
+
+**3. Solve without a hint**
+
+Write `has_repeat_within(values, gap)`. Return whether equal values occur at two positions at most `gap` steps apart. The gap is a nonnegative integer. Aim to scan the list once.
+
+`has_repeat_within([4, 1, 4, 4], 1)` returns `True`. `has_repeat_within([4, 1, 4], 1)` returns `False`.
+
+</details>
+
+Use [`2_practice.py`](2_practice.py). In class, read Strip together and predict one result. After class, work through the tasks in order. For each one, name the input, the return value, and anything that must stay unchanged.
+
+| # | Problem | What to implement | Original exam |
+|---|---|---|---|
+| 1 | Strip | Return `True` if each number is exactly one more than the number before it. Empty lists and lists with one item qualify. | [CS 61A Spring 2024 Midterm 2 Q4(a), p. 8](https://cs61a.org/resources/sp24/mt2/61a-sp24-mt2.pdf#page=8) |
+| 2 | Only Up | Return the first item and any later item greater than every earlier one. Keep their original order. Return `[]` for an empty list. | [CS 61A Spring 2024 Final Q2(a), p. 4](https://cs61a.org/resources/sp24/final/61a-sp24-final.pdf#page=4) |
+| 3 | Prefix Sums | Return a new list. Each answer includes all values from the start up to that position. For `[2, 3, 4]`, return `[2, 5, 9]`. | [CS 61A Spring 2023 Midterm 2 Q3(a), p. 6](https://cs61a.org/resources/sp23/mt2/61a-sp23-mt2.pdf#page=6) |
+| 4 | Swap | Given a list and two positions, exchange those entries in a new list. Keep the input unchanged. | [CS 61A Spring 2025 Final Q3, p. 5](https://cs61a.org/resources/sp25/final/61a-sp25-final.pdf#page=5) |
+| 5 | Exclude | Return a new list in the original order. Omit every item equal to the target. Keep the input unchanged. | [CS 61A Fall 2025 Midterm 2 Q4(a), p. 7](https://cs61a.org/resources/fa25/mt2/61a-fa25-mt2.pdf#page=7) |
+
+### 6. Warehouse Shelf
+
+**6A · Display.** `shelf_display(grid)` returns a string with one line per row. Put one space between entries and use `.` for zero. End the string at the last entry. For `[[4, 0], [2, 8]]`, the returned string is `"4 .\n2 8"`.
+
+**6B · Add a region.** `region_sum(grid, top, left, bottom, right)` returns a number. Include the starting and ending rows and columns. Positions start at zero. In the example grid, rows 0–1 and column 1 give `8`.
+
+## Past Exam Practice
+
+After Class Practice, open the [past exam questions](3_past_exam_practice.md). Write your code in [the practice file](3_past_exam_practice.py).
+
+## Homework
+
+Open [`4_homework.py`](4_homework.py). Submit the code and the short answers below.
+
+1. **Make Tens** · [CS 61A Fall 2024 Final Q3, p. 5](https://cs61a.org/resources/fa24/final/61a-fa24-final.pdf#page=5)
+2. **Drip · challenge** · [CS 61A Spring 2024 Midterm 2 Q4(b), p. 9](https://cs61a.org/resources/sp24/mt2/61a-sp24-mt2.pdf#page=9)
+3. **Longest Pairing** · [CS 61A Fall 2023 Final Q4(a), p. 7](https://cs61a.org/resources/fa23/final/61a-fa23-final.pdf#page=7)
+4. **Count by Hour** · [Data C100 Fall 2024 Midterm Q2(d), p. 7](https://ds100.org/sp26/assets/exams/fa24/fa24_mt.pdf#page=7)
+
+Start with Make Tens and Count by Hour. Drip is the challenge. Add one example of your own to the function you understand best. Bring one English instruction you want to review in the E1–E2 review session. Before E3, preview **class**, **instance**, and **method** in its Quick Reference.
+
+### Short answers
+
+1. When would you choose a list? When would you choose a dictionary? Compare membership checks for list values and dictionary keys.
+2. Explain how assigning a second name differs from taking a slice. Why can a function change the list it receives?
+3. Predict the output of Q4(a)–(d) before running the original code. Draw the shared lists first. [CS 61A Spring 2026 Midterm Q4, p. 7](https://cs61a.org/resources/sp26/mt2/61a-sp26-mt2.pdf#page=7)
+
+For the second question, try this smaller example.
+
+```python
+s = [1, 2, 3]
+t = s
+u = s[:]
+t.append(4)
+u[0] = "x"
+print(s, t, u, s is t, s == u)
+```
+
+<details>
+<summary>Extra Reading</summary>
+
+- [mybook Chapter 6 · Lists](https://daye-lee18.github.io/mybook/_pages/basics/6_list.html)
+- [mybook Chapter 7 · Dictionaries, tuples, and sets](https://daye-lee18.github.io/mybook/_pages/basics/7_dict_tuple_set.html)
+
+</details>
