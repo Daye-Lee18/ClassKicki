@@ -12,14 +12,23 @@ def fifty_evens(t):
     return 0
 
 
-def sum_sequence(f):
+def sum_sequence(f): # to reuse
     """Return the sum of the terms of the finite sequence described by next function f.
 
     >>> sum_sequence(fifty_evens)
     2550
     """
     # Write your code here.
-    pass
+    total = 0
+    current = f(0) # [AI]
+
+    while current != 0:
+        total += current
+        current = f(current) # function determins how to change the argument
+
+    return total
+
+
 
 
 # ── 2. Close Enough (CS 61A fa24-mt1 Q4) ─────────────────────────
@@ -32,9 +41,39 @@ def close(m, n):
     False
     """
     # Write your code here.
-    pass
+    
 
+    if m == n:
+        return False
+    
+    else:
+        if abs(len(str(m)) - len(str(m))) > 1:
+            return False
+        
+        elif abs(len(str(m)) - len(str(n))) == 0:
+            common = 0 # 위치 나중에 맞는지 확인
+                
+            for a, b in zip(*map(str, (m,n))): # [AI]
+                # for i in len(range(list(a,b))): # No needed
+                if a != b: 
+                    common += 1
 
+            return True if common == 1 else False
+        else: # [AI]
+            if len(str(m)) > len(str(n)):
+                longer = str(m)
+                shorter = str(n)
+            else:
+                longer = str(n)
+                longer = str(m)
+
+            for i in range(len(longer)):
+                if longer[:i] + longer[i+1:] == shorter: # 이 부분 외우기
+                    return True
+
+            return False # return False after all 'i'
+
+                
 # ── 3. Nearly Square (CS 61A sp24-mt1 Q3) ────────────────────────
 def solve(b, c):
     """Return the largest x with x * (x + b) == c (given in the exam)."""
@@ -42,7 +81,8 @@ def solve(b, c):
 
 
 def near_square(n, k):
-    """Return the largest integer <= n that equals a * b for positive integers a, b with abs(a - b) <= k.
+    """Return the largest integer <= n that equals a * b for positive 
+    integers a, b with abs(a - b) <= k.
 
     >>> near_square(125, 0)
     121
@@ -53,6 +93,7 @@ def near_square(n, k):
     """
     # Write your code here.
     pass
+
 
 
 # 4. Circular topping check (adapted from CS 61A Fall 2025 Midterm 2 Q6(b))
@@ -70,4 +111,8 @@ def compatible_toppings(pizza):
     True
     """
     # Write your code here.
-    pass
+    doubled = pizza * 2
+    if "MP" not in doubled and "PM" not in doubled:
+        return True
+    return False
+
