@@ -47,7 +47,7 @@ def close(m, n):
         return False
     
     else:
-        if abs(len(str(m)) - len(str(m))) > 1:
+        if abs(len(str(m)) - len(str(n))) > 1:
             return False
         
         elif abs(len(str(m)) - len(str(n))) == 0:
@@ -65,7 +65,7 @@ def close(m, n):
                 shorter = str(n)
             else:
                 longer = str(n)
-                longer = str(m)
+                shorter = str(m)
 
             for i in range(len(longer)):
                 if longer[:i] + longer[i+1:] == shorter: # 이 부분 외우기
@@ -115,4 +115,3 @@ def compatible_toppings(pizza):
     if "MP" not in doubled and "PM" not in doubled:
         return True
     return False
-
