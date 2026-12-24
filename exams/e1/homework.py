@@ -98,10 +98,11 @@ def near_square(n, k):
 
 # 4. Circular topping check (adapted from CS 61A Fall 2025 Midterm 2 Q6(b))
 def compatible_toppings(pizza):
-    """Return whether a circular pizza has no mushroom-pineapple neighbors.
+    """Return True if no mushroom slice touches a pineapple slice.
 
-    Assume pizza is a nonempty string of M, P, and _.
-    Check the last and first slices as one more neighboring pair.
+    The nonempty string pizza has one character per slice.
+    "M" means mushroom, "P" means pineapple, and "_" (underscore) means no topping.
+    A plain slice still occupies a position. The last and first slices are neighbors.
 
     >>> compatible_toppings("MP_")
     False

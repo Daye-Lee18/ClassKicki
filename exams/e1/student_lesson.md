@@ -149,7 +149,7 @@ Open [`homework.py`](homework.py). The function descriptions and examples give t
 1. **Sum a Sequence** · Sum the terms produced by a callback. Zero marks the end.
 2. **Close Enough** · Check whether one digit insertion, deletion, or replacement can turn one integer into another.
 3. **Nearly Square** · Find the largest allowed product. Use the supplied `solve()` helper.
-4. **Circular Toppings** · Check neighboring slices, including the last and first.
+4. **Circular Toppings** · Each character is one slice. `M` means mushroom, `P` means pineapple, and `_` (underscore) means no topping. The last and first slices touch.
 
 In a short written answer, explain what Hailstone prints and what it returns when it starts at 1. Submit your completed files and written answer.
 

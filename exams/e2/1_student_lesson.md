@@ -83,7 +83,7 @@ Write down how many times the inner action runs when the input has four items.
 
 **1. Fill in one line**
 
-A **prefix sum** (the sum from the start through one position) can reuse the previous total. Fill in the missing update.
+A **prefix sum** (the sum from the start through one position) can reuse the previous total. Replace `...` (the blank to fill) with one line that updates the total.
 
 ```python
 def prefix_totals(values):
@@ -112,7 +112,7 @@ Write `has_pair(values, target)`. Return whether two distinct positions add to t
 
 **3. Solve without a hint**
 
-Write `has_repeat_within(values, gap)`. Return whether equal values occur at two positions at most `gap` steps apart. The gap is a nonnegative integer. Aim to scan the list once.
+Write `has_repeat_within(values, gap)`. Return whether equal values occur at two different positions. Their index difference must be at most `gap`. The gap is a nonnegative integer. Aim to scan the list once.
 
 `has_repeat_within([4, 1, 4, 4], 1)` returns `True`. `has_repeat_within([4, 1, 4], 1)` returns `False`.
 
@@ -125,14 +125,14 @@ Use [`2_practice.py`](2_practice.py). In class, read Strip together and predict 
 | 1 | Strip | Return `True` if each number is exactly one more than the number before it. Empty lists and lists with one item qualify. | [CS 61A Spring 2024 Midterm 2 Q4(a), p. 8](https://cs61a.org/resources/sp24/mt2/61a-sp24-mt2.pdf#page=8) |
 | 2 | Only Up | Return the first item and any later item greater than every earlier one. Keep their original order. Return `[]` for an empty list. | [CS 61A Spring 2024 Final Q2(a), p. 4](https://cs61a.org/resources/sp24/final/61a-sp24-final.pdf#page=4) |
 | 3 | Prefix Sums | Return a new list. Each answer includes all values from the start up to that position. For `[2, 3, 4]`, return `[2, 5, 9]`. | [CS 61A Spring 2023 Midterm 2 Q3(a), p. 6](https://cs61a.org/resources/sp23/mt2/61a-sp23-mt2.pdf#page=6) |
-| 4 | Swap | Given a list and two positions, exchange those entries in a new list. Keep the input unchanged. | [CS 61A Spring 2025 Final Q3, p. 5](https://cs61a.org/resources/sp25/final/61a-sp25-final.pdf#page=5) |
-| 5 | Exclude | Return a new list in the original order. Omit every item equal to the target. Keep the input unchanged. | [CS 61A Fall 2025 Midterm 2 Q4(a), p. 7](https://cs61a.org/resources/fa25/mt2/61a-fa25-mt2.pdf#page=7) |
+| 4 | Swap | Exchange the entries at two valid positions in a new list. Positions start at zero and may be equal. Keep the input unchanged. | [CS 61A Spring 2025 Final Q3, p. 5](https://cs61a.org/resources/sp25/final/61a-sp25-final.pdf#page=5) |
+| 5 | Exclude | Return a new list in the original order. Omit every item equal to the target under `==`. For example, `3` and `3.0` are equal. Keep the input unchanged. | [CS 61A Fall 2025 Midterm 2 Q4(a), p. 7](https://cs61a.org/resources/fa25/mt2/61a-fa25-mt2.pdf#page=7) |
 
 ### 6. Warehouse Shelf
 
-**6A · Display.** `shelf_display(grid)` returns a string with one line per row. Put one space between entries and use `.` for zero. End the string at the last entry. For `[[4, 0], [2, 8]]`, the returned string is `"4 .\n2 8"`.
+**6A · Display.** `shelf_display(grid)` returns a string with one line per row. Put one space between entries. Use `.` (a dot) for `0`, an empty slot. Use `\n` (a line break) between rows only. Return an empty string for an empty grid. For `[[4, 0], [2, 8]]`, the returned string is `"4 .\n2 8"`.
 
-**6B · Add a region.** `region_sum(grid, top, left, bottom, right)` returns a number. Include the starting and ending rows and columns. Positions start at zero. In the example grid, rows 0–1 and column 1 give `8`.
+**6B · Add a region.** `region_sum(grid, top, left, bottom, right)` returns a number. Positions start at zero. The corner positions are valid and ordered. Include both end rows and both end columns. In the example grid, rows 0–1 and column 1 give `8`.
 
 ## Past Exam Practice
 

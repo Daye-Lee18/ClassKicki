@@ -6,7 +6,10 @@
 
 # ── 1. Make Tens (CS 61A fa24-final Q3) ──────────────────────────
 def tens(s):
-    """Return whether the running total of s hits every multiple of 10 (10, 20, 30, ...) up to sum(s).
+    """Return True if the running totals hit every positive multiple of 10
+    up to sum(s). Assume s contains positive integers.
+    For [9, 2], the totals are 9 and 11, so the answer is False.
+    If the sum is less than 10, return True.
 
     >>> tens([3, 2, 2, 3, 6, 2, 2, 4, 1, 5, 2])
     True
@@ -19,7 +22,10 @@ def tens(s):
 
 # ── 2. Drip (CS 61A sp24-mt2 Q4b) ★★★ Challenge ───────────────────────
 def drip(s, t):
-    """Return whether s and t can be interleaved (keeping each list's order) into a strip that starts with s[0].
+    """Return True if you can use all items in s and t to make one strip.
+    Both lists contain integers, and s has at least one item.
+    Start with s[0]. Keep the order within each list.
+    In a strip, each integer is exactly one more than the previous one.
 
     >>> drip([1, 3, 5], [2, 4, 6])
     True
@@ -42,7 +48,8 @@ def drip(s, t):
 def longest_pairing(values):
     """Return a longest list of adjacent pairs from values.
 
-    Take the pairs in input order. Leave at least one unused item between pairs.
+    Each pair is a tuple (two values in parentheses) from neighboring positions.
+    Take pairs from left to right. Leave at least one unused item between pairs.
     Assume the list has length 3*n - 1 for a positive integer n.
     Do not change the input list.
 
@@ -59,8 +66,9 @@ def longest_pairing(values):
 def count_by_hour(records):
     """Return a dictionary mapping each hour to its activity count.
 
-    Each record is an (hour, activity) tuple. Skip records with hour None.
-    Hour 0 is midnight and is counted. Assume each activity name is present.
+    Each record is an (hour, activity) tuple (two values in parentheses).
+    The hour is an integer from 0 to 23, or None (missing). Skip only None.
+    Count hour 0 as midnight. Count every record, even if names repeat.
 
     >>> count_by_hour([(0, "open"), (None, "submit"), (9, "open"), (0, "submit")])
     {0: 2, 9: 1}

@@ -6,7 +6,8 @@
 
 # ── 1. Strip (CS 61A sp24-mt2 Q4a) ───────────────────────────────
 def is_strip(s):
-    """Return whether list s is a strip: each number is one more than the one before.
+    """Return True if each integer in s is exactly one more than the previous one.
+    Return True for an empty list or a one-item list.
 
     >>> is_strip([3, 4, 5, 6])
     True
@@ -23,7 +24,9 @@ def is_strip(s):
 
 # ── 2. Only Up (CS 61A sp24-final Q2a) ───────────────────────────
 def up(s):
-    """Return the elements of s that are larger than every element before them.
+    """Return a new list of items greater than every earlier item in s.
+    Keep the first item, skip ties, and preserve the original order.
+    Return [] if s is empty.
 
     >>> up([3, 1, 2, 5, 4, 5, 7, 6, 12, 11])
     [3, 5, 7, 12]
@@ -36,7 +39,8 @@ def up(s):
 
 # ── 3. Prefixes (CS 61A sp23-mt2 Q3a) ────────────────────────────
 def prefix(s):
-    """Return the running totals (prefix sums) of s.
+    """Return a new list of running totals (prefix sums) for the numbers in s.
+    Each sum includes the item at that position. Return [] if s is empty.
 
     >>> prefix([1, 2, 3, 0, 4, 5])
     [1, 3, 6, 6, 10, 15]
@@ -49,8 +53,9 @@ def prefix(s):
 
 # ── 4. Swap Meet (CS 61A sp25-final Q3) ──────────────────────────
 def swap(s, t, u):
-    """Return a NEW list like s but with the elements at positions t and u swapped.
-    s itself must not change.
+    """Return a new list with the items at positions t and u exchanged.
+    Positions start at zero and are valid. They may be equal.
+    Leave s unchanged.
 
     >>> letters = ['p', 'q', 'r', 's']
     >>> swap(letters, 0, 2)
@@ -64,7 +69,8 @@ def swap(s, t, u):
 
 # ── 5. Exclusive (CS 61A fa25-mt2 Q4a) ───────────────────────────
 def exclude(s, x):
-    """Return a new list with every element of s except those equal to x. Do not change s.
+    """Return a new list without items equal to x under Python ==.
+    Keep the remaining items in their original order. Leave s unchanged.
 
     >>> a = [3, 4, 5, 3.0, 6, 5, 3]
     >>> exclude(a, 3)
@@ -85,7 +91,9 @@ SHELF = [
 
 
 def shelf_display(grid):
-    """Return the shelf as text: one line per row, numbers separated by one space, '.' for an empty slot (0).
+    """Return a string for the stock grid, one line per row.
+    Use "." (a dot) for 0, an empty slot. Put one space between entries.
+    Put "\\n" (a line break) between rows only. Return "" for an empty grid.
 
     >>> print(shelf_display(SHELF))
     3 . 5 1
@@ -97,7 +105,9 @@ def shelf_display(grid):
 
 
 def region_sum(grid, top, left, bottom, right):
-    """Return the total stock in rows top..bottom and columns left..right (both ends included).
+    """Return the total stock from (top, left) to (bottom, right).
+    Positions start at zero. The corner positions are valid and ordered.
+    Include both end rows and both end columns. Leave the grid unchanged.
 
     >>> region_sum(SHELF, 0, 0, 1, 1)
     5
