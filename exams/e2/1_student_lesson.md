@@ -205,6 +205,89 @@ My answer and notes:
 
 ```
 
+### Count keys with collections.Counter
+
+How many deliveries went to each region? Each row counts once, regardless of units.
+Use a dictionary when you need custom updates. Use Counter for simple frequencies (counts per value).
+
+```python
+from collections import Counter
+
+regions = ["North", "South", "North"]
+manual = {}
+for region in regions:
+    manual[region] = manual.get(region, 0) + 1
+
+counts = Counter(regions)
+print(manual == counts)
+print(counts["North"], counts["West"])
+print(counts.most_common(1))
+```
+
+Counter is a dictionary subclass (a dictionary with extra counting methods).
+A missing key returns zero. A regular dictionary needs .get(key, 0) for that behavior.
+
+**Quick Check.** Add another South delivery. What changes in the two counts for North and South?
+
+```text
+My prediction:
+
+My answer and notes:
+
+```
+
+## Time & Space Complexity
+
+**Time complexity** describes how the work grows with input size.
+**Space complexity** here measures extra memory beyond the input.
+**Big O** describes a growth bound, not seconds or bytes.
+
+Let **n** count deliveries and **k** count distinct regions.
+
+**How much work does a larger input take?**
+
+| Time complexity | Example | n = 100 | n = 1,000,000 |
+|---|---|---:|---:|
+| O(1) | Read the first delivery by index. | 1 | 1 |
+| O(log₂ n) | Halve the search range each time. | About 7 | About 20 |
+| O(n) | Visit each delivery once. | 100 | 1,000,000 |
+| O(n²) | Compare each delivery with every delivery, including itself. | 10,000 | 1,000,000,000,000 |
+
+These examples count steps. Actual runtime depends on the work each step takes.
+
+**Why only 20 steps?** Binary search uses delivery IDs already sorted in order.
+Check the middle ID. If it differs, discard half the remaining IDs.
+For eight IDs, the search range shrinks like this: 8 → 4 → 2 → 1.
+For a million IDs, 20 halvings suffice because 2²⁰ = 1,048,576.
+
+**How much extra memory do we need?**
+
+Imagine 1,000 deliveries across three regions. A count table needs only three entries.
+
+| Task | Time | Extra space | Why |
+|---|---|---|---|
+| Read one list item by index | O(1) | O(1) | Go directly to its position. |
+| Count North with regions.count("North") | O(n) | O(1) | Read every row and keep one total. |
+| Build Counter(regions) | O(n) average | O(k) | Read every row and keep one total per region. |
+| Look up counts["North"] after building | O(1) average | O(1) | Use the stored total. |
+| Compare every delivery with every delivery | O(n²) | O(1) | Two full loops make n × n comparisons. Keep only a running count. |
+
+Assume short region names. O(1) means constant work. O(n) means linear growth.
+When n doubles, a full scan doubles. Comparing every pair takes four times as much work.
+
+**Which approach fits?** For one query, scan once. For repeated queries, build the table once.
+For 100 queries on 1,000 deliveries, repeated scans visit 100,000 rows.
+The table needs one pass over 1,000 rows, then 100 lookups.
+
+**Quick Check.** Every delivery has the same region. If n doubles, how many keys do you store?
+
+```text
+My prediction:
+
+My answer and notes:
+
+```
+
 ## Class Practice
 
 <details>
@@ -346,5 +429,8 @@ Save `2_practice.py`, `4_homework.py`, and your written answers in `ClassKicki/e
 
 - [mybook Chapter 6 · Lists](https://daye-lee18.github.io/mybook/_pages/basics/6_list.html)
 - [mybook Chapter 7 · Dictionaries, tuples, and sets](https://daye-lee18.github.io/mybook/_pages/basics/7_dict_tuple_set.html)
+
+- [mybook · Problem-solving tips: input size and complexity](https://daye-lee18.github.io/mybook/_pages/theory/0_tips.html#id1)
+- [mybook · Lecture 1-1. Implementation](https://daye-lee18.github.io/mybook/_pages/theory/1_implementation.html)
 
 </details>
