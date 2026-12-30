@@ -51,6 +51,16 @@ Assume `a` is a list of rows, such as `[[1], [2]]`.
 - **Edit cells in a grid of numbers** · Use `b = [row[:] for row in a]`. Each row gets a copy. Objects inside each row are still shared.
 - **Edit lists or dictionaries nested deeper inside** · Run `import copy`, then use `b = copy.deepcopy(a)`.
 
+| Task | Original and copy | Change | Result in `b` |
+|---|---|---|---|
+| Remove a delivery from a draft schedule | `a = ['A', 'B']`<br>`b = a[:]` | `b.pop()` | `['A']` |
+| Update one shelf count | `a = [[3, 5], [2, 4]]`<br>`b = [row[:] for row in a]` | `b[0][1] = 9` | `[[3, 9], [2, 4]]` |
+| Add an item to a draft order | `a = [{'items': ['tea']}]`<br>`b = copy.deepcopy(a)` | `b[0]['items'].append('rice')` | `[{'items': ['tea', 'rice']}]` |
+
+In all three examples, `a` keeps its original value. In the last example, copying each dictionary alone would still share its item list.
+
+**What if you copy only the outer list?**
+
 Start each example with `a = [[1], [2]]` and `b = a[:]`.
 
 | Change | What happens to `a`? |
