@@ -26,7 +26,7 @@ Allow 15 minutes. Read the Quick Reference and trace the two short examples. Wri
 | Concept | What to remember |
 |---|---|
 | **Index** (a position) | List indices start at zero. A slice (part of a list) excludes its stop index. |
-| **Shallow copy** (a copy of the outer list) | `s[:]` gives you a new outer list. Any inner lists are still shared. |
+| **Shallow copy** (a copy of the outer list) | For any Python list, `b = a[:]` makes a **shallow copy**. The outer list is new. Both lists still refer to the same items. |
 | **Dictionary** (a lookup table of keys and values) | `.get()` is a dictionary method (a function called on a dictionary). `stock.get(key, 0)` returns the value for the key, or `0` if the key is missing. |
 | **Running total** (the sum so far) | Keep the previous total instead of adding earlier items again. |
 | **Grid** (a list of rows) | `grid[row][column]` selects the row first. |
@@ -34,6 +34,29 @@ Allow 15 minutes. Read the Quick Reference and trace the two short examples. Wri
 ## Read and trace
 
 ### 1. Track a copy and a shared list
+
+**How much of the list will you change?**
+
+Assume `a` is a list of rows, such as `[[1], [2]]`.
+
+| Code | Outer list | Inner lists (rows) |
+|---|---|---|
+| `b = a` | Shared | Shared |
+| `b = a[:]` | New | Shared |
+| `b = a.copy()` | New | Shared |
+| `b = [row[:] for row in a]` | New | New |
+| `b = copy.deepcopy(a)` | New | New |
+
+- **Change only the outer list** · Use `b = a[:]`.
+- **Edit cells in a grid of numbers** · Use `b = [row[:] for row in a]`. Each row gets a copy. Objects inside each row are still shared.
+- **Edit lists or dictionaries nested deeper inside** · Run `import copy`, then use `b = copy.deepcopy(a)`.
+
+Start each example with `a = [[1], [2]]` and `b = a[:]`.
+
+| Change | What happens to `a`? |
+|---|---|
+| `b[0] = [9]` | It stays `[[1], [2]]`. Only a slot in `b` changes. |
+| `b[0].append(3)` | It becomes `[[1, 3], [2]]`. Both lists share the first inner list. |
 
 ```python
 stock = [[2], [4]]
