@@ -1,4 +1,4 @@
-# E2 · Lists, dictionaries, and grids
+# E2. Lists, dictionaries, and grids
 
 ## Which file do I open?
 
@@ -11,7 +11,7 @@
 
 ## Before class
 
-Allow 15 minutes. Read the Quick Reference and trace the two short examples. Write one prediction and circle any English word you cannot explain yet.
+Allow 15 minutes. Read the Revision Sheet and trace the first two Worked Examples. Write one prediction and circle any English word you cannot explain yet.
 
 | Task word | Meaning |
 |---|---|
@@ -21,19 +21,65 @@ Allow 15 minutes. Read the Quick Reference and trace the two short examples. Wri
 | **Inclusive** | Include both endpoints, such as rows 1 through 3. |
 | **Strictly greater** | Use `>`. Equality does not count. |
 
-## Quick reference
+## Revision Sheet
 
-| Concept | What to remember |
-|---|---|
-| **Index** (a position) | List indices start at zero. A slice (part of a list) excludes its stop index. |
-| **Shallow copy** (a copy of the outer list) | For any Python list, `b = a[:]` makes a **shallow copy**. The outer list is new. Both lists still refer to the same items. |
-| **Dictionary** (a lookup table of keys and values) | `.get()` is a dictionary method (a function called on a dictionary). `stock.get(key, 0)` returns the value for the key, or `0` if the key is missing. |
-| **Running total** (the sum so far) | Keep the previous total instead of adding earlier items again. |
-| **Grid** (a list of rows) | `grid[row][column]` selects the row first. |
+| Need | Pattern | Boundary or trap |
+|---|---|---|
+| Read by position | `s[0]`, `s[-1]`, `s[start:stop]` | Indexing (reading by position) can fail on an empty list. A slice (part of a list) excludes the stop index. |
+| Keep the original list | `result = s[:]` | For any Python list, `b = a[:]` makes a **shallow copy**. The outer list is new. Both lists still refer to the same items. |
+| Look up a dictionary key (its lookup name) | `.get()` is a dictionary method. `stock.get(key, 0)` returns the value for the key, or `0` if the key is missing. | `key in stock` checks keys. List membership may scan every item. Dictionary key lookup is usually constant time (about the same work as the dictionary grows). |
+| Accumulate as you scan | Update a running total (the sum so far), then append it to the result. | Initialising the total inside the loop loses earlier values. |
+| Read a grid | `grid[row][col]` | If a region includes its last row and column, add one to each range's stop. |
 
-## Read and trace
+## Worked Examples
 
-### 1. Track a copy and a shared list
+### Index and slice
+
+Point to each position before running the example. The list starts at index zero. The stop value is excluded in both slicing and `range()`.
+
+```python
+s = [10, 20, 30, 40, 50]
+print(s[0], s[-1], len(s))
+print(s[1:3], s[:2], s[3:])
+print(list(range(3, 3 + 4)))
+```
+
+**Quick Check.** If `s = [10, 20, 30]`, what is `s[1:3]`?
+
+```text
+My prediction:
+
+My answer and notes:
+
+```
+
+### Mutability and shared references
+
+**Mutability** (the ability to change an object in place) lets both names see a change to their shared list. Predict which names show the new element before running the example.
+
+```python
+a = [1, 2, 3]
+b = a
+c = a[:]
+a.append(4)
+print(a, b, c)
+print(a is b, a is c, a == c)
+
+def add_one(s):
+    s.append(1)
+
+add_one(c)
+print(c)
+```
+
+**Quick Check.** If two names refer to one list, what happens when a function appends to the list?
+
+```text
+My prediction:
+
+My answer and notes:
+
+```
 
 **How much of the list will you change?**
 
@@ -68,6 +114,8 @@ Start each example with `a = [[1], [2]]` and `b = a[:]`.
 | `b[0] = [9]` | It stays `[[1], [2]]`. Only a slot in `b` changes. |
 | `b[0].append(3)` | It becomes `[[1, 3], [2]]`. Both lists share the first inner list. |
 
+**Try another input**
+
 ```python
 stock = [[2], [4]]
 same_stock = stock
@@ -86,7 +134,31 @@ My answer and notes:
 
 ```
 
-### 2. Look up a value by key
+### Rows, columns, and dictionary items
+
+```python
+grid = [[1, 2, 3],
+        [4, 5, 6]]
+print(grid[1][2])
+for row in grid:
+    print(" ".join(str(x) for x in row))
+
+stock = {"apple": 3, "pear": 0, "kiwi": 5}
+for name in sorted(stock):
+    print(name, stock[name])
+print(list(stock.items()))
+```
+
+**Quick Check.** In `grid[1][2]`, which index identifies the row? Which value does Python read?
+
+```text
+My prediction:
+
+My answer and notes:
+
+```
+
+**Try another input**
 
 ```python
 stock = {"tea": 4, "rice": 0}
@@ -103,7 +175,37 @@ My answer and notes:
 
 ```
 
-## Class practice
+### Track a running total and a count by key
+
+Use one number when you need the total for every row. Use a dictionary when you need a separate count for each key. Trace the second row before running the code.
+
+| Row | Running total | Counts so far |
+|---|---:|---|
+| Start | 0 | empty |
+| North, 2 units | 2 | North: 1 |
+| South, 4 units | 6 | North: 1, South: 1 |
+| North, 3 units | 9 | North: 2, South: 1 |
+
+```python
+e2_deliveries = [("North", 2), ("South", 4), ("North", 3)]
+e2_running_total = 0
+e2_delivery_counts = {}
+for region, units in e2_deliveries:
+    e2_running_total += units
+    e2_delivery_counts[region] = e2_delivery_counts.get(region, 0) + 1
+print(e2_running_total, e2_delivery_counts)
+```
+
+**Quick Check.** Why is North counted twice even though it has five units?
+
+```text
+My prediction:
+
+My answer and notes:
+
+```
+
+## Class Practice
 
 <details>
 <summary>Optional Warm-up</summary>
@@ -153,32 +255,63 @@ Write `has_repeat_within(values, gap)`. Return whether equal values occur at two
 
 Use [`2_practice.py`](2_practice.py). In class, read Strip together and predict one result. After class, work through the tasks in order. For each one, name the input, the return value, and anything that must stay unchanged.
 
-| # | Problem | What to implement | Original exam |
-|---|---|---|---|
-| 1 | Strip | Return `True` if each number is exactly one more than the number before it. Empty lists and lists with one item qualify. | [CS 61A Spring 2024 Midterm 2 Q4(a), p. 8](https://cs61a.org/resources/sp24/mt2/61a-sp24-mt2.pdf#page=8) |
-| 2 | Only Up | Return the first item and any later item greater than every earlier one. Keep their original order. Return `[]` for an empty list. | [CS 61A Spring 2024 Final Q2(a), p. 4](https://cs61a.org/resources/sp24/final/61a-sp24-final.pdf#page=4) |
-| 3 | Prefix Sums | Return a new list. Each answer includes all values from the start up to that position. For `[2, 3, 4]`, return `[2, 5, 9]`. | [CS 61A Spring 2023 Midterm 2 Q3(a), p. 6](https://cs61a.org/resources/sp23/mt2/61a-sp23-mt2.pdf#page=6) |
-| 4 | Swap | Exchange the entries at two valid positions in a new list. Positions start at zero and may be equal. Keep the input unchanged. | [CS 61A Spring 2025 Final Q3, p. 5](https://cs61a.org/resources/sp25/final/61a-sp25-final.pdf#page=5) |
-| 5 | Exclude | Return a new list in the original order. Omit every item equal to the target under `==`. For example, `3` and `3.0` are equal. Keep the input unchanged. | [CS 61A Fall 2025 Midterm 2 Q4(a), p. 7](https://cs61a.org/resources/fa25/mt2/61a-fa25-mt2.pdf#page=7) |
+### Question 1. Strip
 
-### 6. Warehouse Shelf
+Return `True` if each number is exactly one more than the number before it. Empty lists and lists with one item qualify. Adapted from [CS 61A Spring 2024 Midterm 2 Q4(a), p. 8](https://cs61a.org/resources/sp24/mt2/61a-sp24-mt2.pdf#page=8).
+
+### Question 2. Only Up
+
+Return the first item and any later item greater than every earlier one. Keep their original order. Return `[]` for an empty list. Adapted from [CS 61A Spring 2024 Final Q2(a), p. 4](https://cs61a.org/resources/sp24/final/61a-sp24-final.pdf#page=4).
+
+### Question 3. Prefix Sums
+
+Return a new list. Each answer includes all values from the start up to that position. For `[2, 3, 4]`, return `[2, 5, 9]`. Adapted from [CS 61A Spring 2023 Midterm 2 Q3(a), p. 6](https://cs61a.org/resources/sp23/mt2/61a-sp23-mt2.pdf#page=6).
+
+### Question 4. Swap
+
+Exchange the entries at two valid positions in a new list. Positions start at zero and may be equal. Keep the input unchanged. Adapted from [CS 61A Spring 2025 Final Q3, p. 5](https://cs61a.org/resources/sp25/final/61a-sp25-final.pdf#page=5).
+
+### Question 5. Exclude
+
+Return a new list in the original order. Omit every item equal to the target under `==`. For example, `3` and `3.0` are equal. Keep the input unchanged. Adapted from [CS 61A Fall 2025 Midterm 2 Q4(a), p. 7](https://cs61a.org/resources/fa25/mt2/61a-fa25-mt2.pdf#page=7).
+
+### Question 6. Warehouse Shelf
 
 **6A · Display.** `shelf_display(grid)` returns a string with one line per row. Put one space between entries. Use `.` (a dot) for `0`, an empty slot. Use `\n` (a line break) between rows only. Return an empty string for an empty grid. For `[[4, 0], [2, 8]]`, the returned string is `"4 .\n2 8"`.
 
-**6B · Add a region.** `region_sum(grid, top, left, bottom, right)` returns a number. Positions start at zero. The corner positions are valid and ordered. Include both end rows and both end columns. In the example grid, rows 0–1 and column 1 give `8`.
+**6B · Add a region.** `region_sum(grid, top, left, bottom, right)` returns a number. The first and last rows are `top` and `bottom`. The first and last columns are `left` and `right`. Positions start at zero. The corner positions are valid and ordered. Include both end rows and both end columns. In the example grid, rows 0–1 and column 1 give `8`.
 
 ## Past Exam Practice
 
 After Class Practice, open the [past exam questions](3_past_exam_practice.md). Write your code in [the practice file](3_past_exam_practice.py).
 
+### 1. Sparse list lookup · Foundation
+
+[Read the question](3_past_exam_practice.md#1-sparse-list-lookup--foundation)
+
+### 2. Expand a grid · Intermediate
+
+[Read the question](3_past_exam_practice.md#2-expand-a-grid--intermediate)
+
 ## Homework
 
 Open [`4_homework.py`](4_homework.py). Submit the code and the short answers below.
 
-1. **Make Tens** · [CS 61A Fall 2024 Final Q3, p. 5](https://cs61a.org/resources/fa24/final/61a-fa24-final.pdf#page=5)
-2. **Drip · challenge** · [CS 61A Spring 2024 Midterm 2 Q4(b), p. 9](https://cs61a.org/resources/sp24/mt2/61a-sp24-mt2.pdf#page=9)
-3. **Longest Pairing** · [CS 61A Fall 2023 Final Q4(a), p. 7](https://cs61a.org/resources/fa23/final/61a-fa23-final.pdf#page=7)
-4. **Count by Hour** · [Data C100 Fall 2024 Midterm Q2(d), p. 7](https://ds100.org/sp26/assets/exams/fa24/fa24_mt.pdf#page=7)
+| # | Task | Past exam |
+|---|---|---|
+| 1 | **Make Tens.** Return whether the running totals hit every positive multiple of ten up to the full sum. For `[9, 2]`, they skip `10`. | [CS 61A Fall 2024 Final Q3, p. 5](https://cs61a.org/resources/fa24/final/61a-fa24-final.pdf#page=5) |
+| 2 | **Drip.** Use every item from both lists, starting with the first item of `s`. Keep each list's order. Return whether the result increases by exactly one each time. | [CS 61A Spring 2024 Midterm 2 Q4(b), p. 9](https://cs61a.org/resources/sp24/mt2/61a-sp24-mt2.pdf#page=9) |
+| 3 | **Longest pairing.** Return as many pairs of neighboring items as possible, from left to right. Leave at least one unused item between pairs. | Adapted from [CS 61A Fall 2023 Final Q4(a), p. 7](https://cs61a.org/resources/fa23/final/61a-fa23-final.pdf#page=7) |
+| 4 | **Count by hour.** Return a dictionary of activity counts by hour. Skip `None` (a missing hour) and count `0` (midnight). | Adapted from [Data C100 Fall 2024 Midterm Q2(d), p. 7](https://ds100.org/sp26/assets/exams/fa24/fa24_mt.pdf#page=7) |
+
+The Data C100 exam uses pandas. Here the input is a list of pairs and the output is a dictionary. Midnight is a valid group.
+
+### How to spot it · Homework
+
+- **Make Tens.** The numbers are positive. If the running total skips a required multiple, it cannot return to it.
+- **Drip.** The next value in the strip is fixed. Compare the next unused entry in each list.
+- **Longest pairing.** Each pair uses two entries and needs a gap before the next pair. Choose the earliest positions that meet both rules.
+- **Count by hour.** Each hour is a lookup key. Reject only the missing value before adding to the count.
 
 Start with Make Tens and Count by Hour. Drip is the challenge. Add one example of your own to the function you understand best. Bring one English instruction you want to review in the E1–E2 review session. Before E3, preview **class**, **instance**, and **method** in its Quick Reference.
 
@@ -198,6 +331,15 @@ t.append(4)
 u[0] = "x"
 print(s, t, u, s is t, s == u)
 ```
+
+### Extra practice
+
+- Check whether a dictionary contains both directions of each pair. [CS 61A Fall 2025 Midterm 2 Q6(a)](https://cs61a.org/resources/fa25/mt2/61a-fa25-mt2.pdf#page=11)
+- Practise list processing with *Advent of Code*. [CS 61A Fall 2022 Final Q4(a), p. 9](https://cs61a.org/resources/fa22/final/61a-fa22-final.pdf#page=9)
+
+### Submit
+
+Save `2_practice.py`, `4_homework.py`, and your written answers in `ClassKicki/exams/e2/`. Run `python3 check_cases.py homework` from that folder.
 
 <details>
 <summary>Extra Reading</summary>
