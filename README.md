@@ -1,6 +1,37 @@
 # ClassKicki · DATASCI 200
 
-## What is in each lesson folder?
+| Chapter | Lesson | Practice | Homework | Date |
+|---|---|---|---|---|
+| Review | [E2 questions](exams/e2/1_student_lesson.md) | [2_practice.py](exams/e2/2_practice.py) | [4_homework.py](exams/e2/4_homework.py) |  |
+| Extra | [Bash & Anaconda](extra/bash_anaconda/README.md) | [where_python.py](extra/bash_anaconda/where_python.py) | — |  |
+| Python 09 | [Variable Scope](https://daye-lee18.github.io/mybook/_pages/basics/9_variable_scope.html) | [practice.py](python/09_variable_scope/practice.py) | [homework.py](python/09_variable_scope/homework.py) | 2027/01/02 |
+| Python 11 | [Object-Oriented Programming](https://daye-lee18.github.io/mybook/_pages/basics/11_oop.html) | [practice.py](python/11_oop/practice.py) | [homework.py](python/11_oop/homework.py) | 2027/01/02 |
+
+## Check your work
+
+Save your file. Run its command from the ClassKicki folder. Use `python` in an active environment.
+
+**Run every example** with `python3 -m doctest -v {filename}.py`. Replace `{filename}.py` with your file path.
+
+```bash
+python3 -m doctest -v python/09_variable_scope/practice.py
+```
+
+The `-v` option shows each call and its expected output. No `main()` call is needed.
+
+**Get scores by question**
+
+```bash
+python3 check.py python/09_variable_scope/practice.py
+python3 check.py python/09_variable_scope/homework.py
+python3 check.py python/11_oop/practice.py
+python3 check.py python/11_oop/homework.py
+```
+
+Each score shows examples passed out of examples tested. Untouched questions score zero.
+For a failed example, compare **Expected** with **Got**. Fix the first failure and run again.
+
+## Earlier lessons · E1 and E2
 
 Open the current lesson in `exams/`. Some files have number prefixes to show the order.
 
@@ -14,13 +45,13 @@ Open the current lesson in `exams/`. Some files have number prefixes to show the
 
 [Open E1](exams/e1/student_lesson.md) · [Open E2](exams/e2/1_student_lesson.md)
 
-## What to do each week
+### E1 and E2 workflow
 
 1. **Before class** · Read the lesson and try the Quick Checks.
 2. **In class** · Follow the Worked Examples, then write your own code for the class problems.
 3. **After class** · Try the past exam practice if assigned. Finish the homework, run the homework check, and submit your code and any written answers requested.
 
-## Check your code
+### E1 and E2 checks
 
 Run the commands from the ClassKicki folder. On Windows, use `py` in place of `python3`.
 
