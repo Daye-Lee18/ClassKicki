@@ -22,7 +22,7 @@ Allow 10 minutes. Open the ClassKicki folder in VS Code and install Microsoft's 
 
 In the Command Palette, run **Python: Select Interpreter**. Choose the same Python you use in the terminal. If a function key controls the computer, use the corresponding **Run** menu item or the debugger toolbar.
 
-Open `exams/extra_vscode_debugger/` in the Explorer inside the ClassKicki folder.
+Open `extra/vscode_debugger/` in the Explorer inside the ClassKicki folder.
 
 Open [`2_debug_example.py`](2_debug_example.py). Click the margin beside `if value >= limit:` to set a red breakpoint. Press **F5**, select **Python Debugger** if asked, and choose **Python File**. You can also use **Run → Start Debugging**.
 

@@ -346,6 +346,6 @@ Explain why the path changes while the file stays the same.
 - [VS Code · developing in WSL](https://code.visualstudio.com/docs/remote/wsl)
 - [VS Code · Python environments](https://code.visualstudio.com/docs/python/environments)
 - [Python · venv](https://docs.python.org/3/library/venv.html)
-- [Debug Python in VS Code](../../exams/extra_vscode_debugger/1_student_lesson.md)
+- [Debug Python in VS Code](../vscode_debugger/1_student_lesson.md)
 
 </details>

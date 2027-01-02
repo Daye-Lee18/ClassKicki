@@ -2,7 +2,7 @@
 
 ## Before class
 
-Complete [Debug Python in VS Code](../extra_vscode_debugger/1_student_lesson.md). Open [`2_debug_input.py`](2_debug_input.py), [`input.txt`](input.txt), and [`expected_output.txt`](expected_output.txt). The input file lists the values. The expected output file records the exact result to check.
+Complete [Debug Python in VS Code](../vscode_debugger/1_student_lesson.md). Open [`2_debug_input.py`](2_debug_input.py), [`input.txt`](input.txt), and [`expected_output.txt`](expected_output.txt). The input file lists the values. The expected output file records the exact result to check.
 
 | Term | Meaning |
 |---|---|
@@ -23,13 +23,13 @@ In a terminal, start from the ClassKicki root. Give the script the path to this 
 Windows PowerShell
 
 ```powershell
-py exams/extra_file_input_debugging/2_debug_input.py exams/extra_file_input_debugging/input.txt
+py extra/file_input_debugging/2_debug_input.py extra/file_input_debugging/input.txt
 ```
 
 macOS Terminal
 
 ```bash
-python3 exams/extra_file_input_debugging/2_debug_input.py exams/extra_file_input_debugging/input.txt
+python3 extra/file_input_debugging/2_debug_input.py extra/file_input_debugging/input.txt
 ```
 
 On Windows, use `python` if your Python installation does not provide `py`. Match the output in the terminal against `expected_output.txt`. The original program intentionally prints 10, so the first run is a mismatch.
@@ -48,8 +48,8 @@ Open the ClassKicki **root folder** in VS Code. Use **Run → Open Configuration
       "name": "Debug input file",
       "type": "debugpy",
       "request": "launch",
-      "program": "${workspaceFolder}/exams/extra_file_input_debugging/2_debug_input.py",
-      "args": ["${workspaceFolder}/exams/extra_file_input_debugging/input.txt"],
+      "program": "${workspaceFolder}/extra/file_input_debugging/2_debug_input.py",
+      "args": ["${workspaceFolder}/extra/file_input_debugging/input.txt"],
       "console": "integratedTerminal"
     }
   ]

@@ -86,5 +86,5 @@ If the lesson uses `check_cases.py`, add the case under its question in `test_ca
 
 Compare its input, expected output, and actual output. Pause at the line where the result first changes, inspect the variables, then rerun that case. Use `input.txt` when the exercise reads from a file. Compare the printed result with `expected_output.txt`.
 
-- [VS Code debugger on Windows and macOS](exams/extra_vscode_debugger/1_student_lesson.md)
-- [Debug input from a file](exams/extra_file_input_debugging/1_student_lesson.md)
+- [VS Code debugger on Windows and macOS](extra/vscode_debugger/1_student_lesson.md)
+- [Debug input from a file](extra/file_input_debugging/1_student_lesson.md)
