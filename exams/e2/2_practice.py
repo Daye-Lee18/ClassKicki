@@ -19,7 +19,15 @@ def is_strip(s):
     True
     """
     # Write your code here.
-    pass
+
+    if len(s) == 0 or len(s) == 1:
+        return True
+    else:
+        for i in range(len(s)-1):
+            if s[i+1] - s[i] != 1:
+                return False
+            
+        return True
 
 
 # ── 2. Only Up (CS 61A sp24-final Q2a) ───────────────────────────
@@ -34,7 +42,18 @@ def up(s):
     []
     """
     # Write your code here.
-    pass
+
+    if len(s) == 0:
+        return []
+
+    else:
+        new = [s[0]]
+
+        for i in range(len(s)-1):
+            if s[i+1] > new[-1]: # new[-1]은 신규리스트에서 가장 큰 수
+                new.append(s[i+1])
+        return new
+
 
 
 # ── 3. Prefixes (CS 61A sp23-mt2 Q3a) ────────────────────────────
@@ -48,7 +67,15 @@ def prefix(s):
     [2, 4, 6, 6, 1, 6]
     """
     # Write your code here.
-    pass
+    
+    result = []
+    total = 0
+
+    for x in s:
+        total += x
+        result.append(total)
+    return result
+
 
 
 # ── 4. Swap Meet (CS 61A sp25-final Q3) ──────────────────────────
@@ -63,8 +90,11 @@ def swap(s, t, u):
     >>> letters
     ['p', 'q', 'r', 's']
     """
-    # Write your code here.
-    pass
+    
+    k = s[:]
+    k[t], k[u] = k[u], k[t]
+
+    return k
 
 
 # ── 5. Exclusive (CS 61A fa25-mt2 Q4a) ───────────────────────────
@@ -79,7 +109,13 @@ def exclude(s, x):
     [3, 4, 5, 3.0, 6, 5, 3]
     """
     # Write your code here.
-    pass
+    
+    k = []
+
+    for item in s:
+        if item != x:
+            k.append(item)
+    return k
 
 
 # ── 6. Warehouse shelves (DATASCI 200-style grids) ──────────
@@ -88,7 +124,6 @@ SHELF = [
     [0, 2, 0, 4],
     [7, 1, 0, 0],
 ]
-
 
 def shelf_display(grid):
     """Return a string for the stock grid, one line per row.
@@ -100,11 +135,25 @@ def shelf_display(grid):
     . 2 . 4
     7 1 . .
     """
-    # Write your code here.
-    pass
+
+    if not grid:
+        return ""
+
+    lines = []
+    for row in grid:
+        line = " ".join("." if x == 0 else str(x) for x in row)
+        lines.append(line)
+
+    return "\n".join(lines)
 
 
-def region_sum(grid, top, left, bottom, right):
+SHELF = [
+    [3, 0, 5, 1],
+    [0, 2, 0, 4],
+    [7, 1, 0, 0],
+]
+
+def region_sum(grid, top, left, bottom, right): # 좌표라고 인지하고 풀어보자
     """Return the total stock from (top, left) to (bottom, right).
     Positions start at zero. The corner positions are valid and ordered.
     Include both end rows and both end columns. Leave the grid unchanged.
@@ -115,4 +164,14 @@ def region_sum(grid, top, left, bottom, right):
     7
     """
     # Write your code here.
-    pass
+    
+    total = 0
+
+    for row in range(top, bottom+1):
+        for col in range(left, right+1):
+            total += grid[row][col]
+    
+    return total
+
+
+
