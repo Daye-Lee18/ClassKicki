@@ -3,6 +3,7 @@ import argparse
 import ast
 import doctest
 from pathlib import Path
+import re
 import runpy
 import sys
 
@@ -25,7 +26,12 @@ def main():
     nodes = ast.parse(path.read_bytes(), filename=str(path)).body
     sys.path.insert(0, str(path.parent))
     namespace = runpy.run_path(str(path))
-    results = []
+    headings = {
+        line: match.group(1)
+        for line, text in enumerate(path.read_text(encoding="utf-8").splitlines(), 1)
+        if (match := re.match(r"# ([PH]\d+ · .+)", text))
+    }
+    scores = dict.fromkeys(headings.values())
     for node in nodes:
         if not isinstance(node, (ast.FunctionDef, ast.ClassDef)):
             continue
@@ -43,17 +49,25 @@ def main():
         else:
             result = doctest.DocTestRunner().run(test)
             passed = result.attempted - result.failed
-        results.append((node.name, passed, total, blank))
-    if not results:
+        line = max((n for n in headings if n < node.lineno), default=node.lineno)
+        title = headings.get(line, f"{len(scores) + 1}. {node.name}")
+        previous, count, untouched_so_far = scores.get(title) or (0, 0, True)
+        scores[title] = previous + passed, count + total, untouched_so_far and blank
+    if not any(scores.values()):
         parser.error("No examples found in function or class docstrings.")
     print("Results by question:")
-    for i, (name, passed, total, blank) in enumerate(results, 1):
+    score = total_count = 0
+    for name, result in scores.items():
+        if result is None:
+            print(f"{name}: no doctests (review in class)")
+            continue
+        passed, total, blank = result
+        score += passed
+        total_count += total
         note = " (not attempted)" if blank else ""
-        print(f"{i}. {name}: {passed}/{total}{note}")
-    score = sum(row[1] for row in results)
-    total = sum(row[2] for row in results)
-    print(f"Examples passed: {score}/{total}")
-    return int(score != total)
+        print(f"{name}: {passed}/{total}{note}")
+    print(f"Examples passed: {score}/{total_count}")
+    return int(score != total_count)
 
 
 if __name__ == "__main__":

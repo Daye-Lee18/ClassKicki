@@ -1,12 +1,13 @@
-"""Chapter 9 · Homework. Original exercises.
-Leave the module variables unchanged. Return values instead of printing.
+"""Chapter 09 · Homework. Complete each task in order.
+Keep existing examples. Write predictions in the comments.
 """
+
 
 limit = 3
 fees = [2, 4]
 
 
-# 1. Read the current module limit
+# H1 · is_late · Medium
 def is_late(days):
     """Return True only when days exceeds the module limit.
     Assume days is a nonnegative integer. A delivery on the limit is on time.
@@ -21,7 +22,7 @@ def is_late(days):
     pass
 
 
-# 2. Use a local limit
+# H2 · days_over · Medium
 def days_over(days, limit):
     """Return the days beyond this call's limit, or zero if on time.
     Both arguments are nonnegative integers. Keep the module limit unchanged.
@@ -36,7 +37,24 @@ def days_over(days, limit):
     pass
 
 
-# 3. Start each call with a fresh count
+# H3 · Local limit · Medium
+# Why does changing the parameter leave the module limit unchanged?
+# Your answer:
+def adjust(limit, change):
+    """Write adjust(limit, change). Return the updated local limit, with a minimum of
+    zero. For 3 and −5 return 0.
+
+    >>> adjust(3, -5), limit
+    (0, 3)
+    >>> adjust(2, 4)
+    6
+    >>> adjust(0, 0)
+    0
+    """
+    pass
+
+
+# H4 · count_late · Hard
 def count_late(deliveries):
     """Return how many deliveries are late under the module limit.
     Use is_late for each item. Keep the input list of nonnegative integers unchanged.
@@ -51,7 +69,7 @@ def count_late(deliveries):
     pass
 
 
-# 4. A local name can refer to a shared list
+# H5 · with_fee · Hard
 def with_fee(amount):
     """Return a new list containing the module fees followed by amount.
     Assume amount is a nonnegative integer. Do not change fees or earlier results.
@@ -64,8 +82,3 @@ def with_fee(amount):
     False
     """
     pass
-
-
-# In one sentence, why does changing the limit parameter in days_over
-# leave the module limit unchanged?
-# Your answer:

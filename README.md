@@ -7,6 +7,9 @@
 | Python 09 | [Variable Scope](https://daye-lee18.github.io/mybook/_pages/basics/9_variable_scope.html) | [practice.py](python/09_variable_scope/practice.py) | [homework.py](python/09_variable_scope/homework.py) | 2027/01/02 |
 | Python 11 | [Object-Oriented Programming](https://daye-lee18.github.io/mybook/_pages/basics/11_oop.html) | [practice.py](python/11_oop/practice.py) | [homework.py](python/11_oop/homework.py) | 2027/01/02 |
 
+Python 09 and 11 each have six practice questions (P1–P6) and five homework questions (H1–H5).
+Write your P2 prediction in the comments. We review written answers in class.
+
 ## Check your work
 
 Save your file. Run its command from the ClassKicki folder. Use `python` in an active environment.
